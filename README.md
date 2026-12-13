@@ -1,2 +1,3 @@
-# qed
-A personal collection of mathematical proofs and counterexamples.
+# Q.E.D.
+
+*Quod erat demonstrandum.*
