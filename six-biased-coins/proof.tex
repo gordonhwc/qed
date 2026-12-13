@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=155mm,top=25mm,bottom=27mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Six biased coins and the range of dice sums}}
+\urlstyle{same}
+\newtheorem*{proposition}{Proposition}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE Six biased coins and the range of dice sums\par}
+  \medskip
+  13 December 2026
+\end{center}
+
+\begin{abstract}
+For six independent fair coins, the probabilities of obtaining
+$0,\ldots,6$ heads have range $19/64$. Giving each coin probability
+$4/7$ of heads reduces this range to $4833/16807$, disproving the
+minimum-range conjecture of Berlanga, Gasarch and Tian.
+\end{abstract}
+
+\noindent
+Let $S$ be the sum of $m$ independent dice, each with faces
+$1,\ldots,n$. The probabilities of the faces may vary from die to die.
+Write $q_s=\Pr(S=s)$ and define the range of the sum distribution by
+\[
+  R(S)=\max_{m\le s\le mn} q_s-\min_{m\le s\le mn} q_s.
+\]
+Berlanga, Gasarch and Tian~\cite[Conjecture~1.2, pp.~3--4]{BGT}
+conjecture that the following choice minimizes $R(S)$. On one die assign
+weight $\lfloor(m+1)/2\rfloor$ to each of the two extreme faces and
+weight $m$ to each interior face, then divide by the total weight.
+Each remaining die puts probability $1/2$ on each extreme face.
+
+For $n=2$ there are no interior faces, so the proposed dice are all
+fair. Call a roll of $2$ a head and let $X$ count the heads. Since
+$S=m+X$, the two distributions differ only by a shift and have the
+same range.
+
+\begin{proposition}
+For six independent coins, the range is strictly smaller when every
+coin has head probability $4/7$ than when every coin is fair.
+\end{proposition}
+
+\begin{proof}
+Let $p\in(0,1)$ be the common probability of heads. Exactly
+$\binom{6}{j}$ sequences have $j$ heads, each with probability
+$p^j(1-p)^{6-j}$ by independence. Hence
+\[
+  P_j=\Pr(X=j)=\binom{6}{j}p^j(1-p)^{6-j}
+  \qquad (0\le j\le 6).
+\]
+At $p=1/2$ the unique maximum is $P_3$. To make $P_3$ and $P_4$ equal, solve
+\[
+  \frac{P_4}{P_3}=\frac{15}{20}\frac{p}{1-p}=1,
+  \qquad\text{which gives}\qquad p=\frac47.
+\]
+The table gives the numerators of $P_0,\ldots,P_6$ over the common
+denominator in the last column.
+\begin{center}
+\begin{tabular}{@{}c*{7}{r}r@{}}
+\toprule
+$p$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & Denominator \\
+\midrule
+$1/2$ & 1 & 6 & 15 & 20 & 15 & 6 & 1 & 64 \\
+$4/7$ & 729 & 5832 & 19440 & 34560 & 34560 & 18432 & 4096 & 117649 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Taking the largest entry minus the smallest in each row gives
+\[
+  R_{\mathrm{biased}}
+  =\frac{34560-729}{117649}=\frac{4833}{16807}
+  <\frac{19}{64}=\frac{20-1}{64}=R_{\mathrm{fair}},
+\]
+since $4833\cdot64=309312<319333=19\cdot16807$.
+Thus the proposed loading fails to minimize the range for $(m,n)=(6,2)$.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{BGT}
+M.~Berlanga, W.~Gasarch and P.~Tian,
+\emph{Approximate Fair Loaded Dice}, University of Maryland,
+REU-CAAR, 2016.
+\url{https://www.cs.umd.edu/~gasarch/REU/diceapprox.pdf}.
+\end{thebibliography}
+
+\end{document}
