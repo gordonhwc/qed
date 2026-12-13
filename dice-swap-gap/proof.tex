@@ -1,0 +1,163 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=155mm,top=25mm,bottom=27mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A gap in the feasible factor swaps for two dice}}
+\newtheorem*{proposition}{Proposition}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE A gap in the feasible factor swaps for two dice\par}
+  \medskip
+  13 December 2026
+\end{center}
+
+\begin{abstract}
+For fair dice with $3$ and $90\,662$ faces, the factor swaps indexed by
+$38\,038$ and $38\,040$ give valid dice with the same sum distribution.
+The intervening swap assigns a negative probability to face $26\,311$.
+This disproves the interval conjecture of Morrison and Swinarski.
+\end{abstract}
+
+\section{The conjecture and the counterexample}
+
+Label the faces of an $n$-sided die $0,\ldots,n-1$. Its probability
+generating polynomial has the probability of face $j$ as the coefficient
+of $z^j$. For two independent dice the product of their polynomials
+encodes the distribution of their sum. A fair die has polynomial $F_n(z)/n$,
+where $F_n(z)=1+z+\cdots+z^{n-1}$.
+
+Fix integers $k\ge 3$ and $1\le m<k/2$. Put $x=m/k$ and set
+\[
+  Q(z)=1-2\cos(2\pi x)z+z^2,
+  \qquad H(z)=F_3(z)\frac{F_k(z)}{Q(z)}.
+\]
+The two roots $e^{\pm 2\pi i x}$ of $Q$ are distinct $k$th roots of
+unity different from $1$. Thus $Q$ divides $F_k$ and $H$ has degree $k-1$.
+Exchanging the factor $Q$ of $F_k$ with $F_3$ gives the pair $Q,H$.
+
+Both $Q(1)=2-2\cos(2\pi x)$ and $H(1)=3k/Q(1)$ are positive.
+Dividing by these values makes each set of coefficients sum to $1$.
+The sum distribution is unchanged because
+\[
+  \frac{Q(z)}{Q(1)}\frac{H(z)}{H(1)}=\frac{F_3(z)F_k(z)}{3k}.
+\]
+Hence the swap is \emph{feasible} precisely when every coefficient of
+both $Q$ and $H$ is nonnegative. Let $S_3(k)$ be the set of feasible
+indices and $M_3(k)=\max S_3(k)$ when the set is nonempty.
+Morrison and Swinarski~\cite[Conjecture-Problem~7.2.2(1), p.~18]{MS}
+conjecture that every integer from $\lceil k/4\rceil$ through $M_3(k)$
+belongs to $S_3(k)$.
+
+\begin{proposition}
+For $k=90\,662$, both $38\,038$ and $38\,040$ belong to $S_3(k)$,
+but $38\,039$ does not.
+\end{proposition}
+
+\section{The smallest coefficient}
+
+All three indices satisfy $1/3<x<1/2$. Thus $Q$ has positive
+coefficients. Write $\theta=\pi x$, $u=\cos\theta$ and
+$H(z)=\sum_{j=0}^{k-1}h_jz^j$. The first $k$ coefficients of $F_3F_k$
+are $1,2,3,\ldots,3$. Comparing coefficients in $QH=F_3F_k$ gives
+$h_0=1$, $h_1=2+2\cos(2\theta)=4u^2$ and
+\[
+  h_j-2\cos(2\theta)h_{j-1}+h_{j-2}=3
+  \qquad (2\le j<k).
+\]
+The constant $3/[4(1-u^2)]$ solves this recurrence because
+$2-2\cos(2\theta)=4(1-u^2)$. The cosine addition formula shows that
+$\cos((2j+1)\theta)$ solves the corresponding homogeneous recurrence.
+Adding a multiple of this cosine to match $h_0=1$ gives
+\begin{equation}\label{eq:h}
+  h_j=\frac{3u+(1-4u^2)\cos((2j+1)\theta)}{4u(1-u^2)}.
+\end{equation}
+Substituting $\cos(3\theta)=4u^3-3u$ gives $h_1=4u^2$ as required.
+The recurrence now proves~\eqref{eq:h} for all $0\le j<k$.
+
+\newpage
+
+Write $x=p/b$ in lowest terms. The residues $(2j+1)p\bmod 2b$ for
+$0\le j<b$ are distinct, since a repetition would give
+$b\mid (j-j')p$ and hence $b\mid(j-j')$. They exhaust the $b$
+residues of the same parity as $p$. This period of length $b$ occurs
+$k/b$ times.
+
+The cosine in~\eqref{eq:h} is smallest at the residue closest to $b$
+(angle $\pi$). We reach $b$ when $p$ and $b$ are both odd.
+Otherwise they have opposite parity, so we reach $b\pm1$ instead.
+The minimum cosine is therefore $-\rho$, where
+\[
+  \rho=\begin{cases}
+    1 & \text{if $p$ and $b$ are both odd},\\
+    \cos(\pi/b) & \text{otherwise}.
+  \end{cases}
+\]
+Since $0<u<1/2$, both $1-4u^2$ and the denominator in~\eqref{eq:h}
+are positive. Thus $\min_j h_j$ has the sign of
+\[
+  D(u,\rho)=3u-(1-4u^2)\rho.
+\]
+
+\begin{proof}[Proof of the proposition]
+Put $T=10^{10}$, $A=\lfloor Tu\rfloor$ and $B=\lfloor T\rho\rfloor$.
+The last column gives open intervals containing $10^8D(u,\rho)$.
+\begin{center}
+\begin{tabular}{@{}rcrrc@{}}
+\toprule
+$m$ & $p/b$ & $A$ & $B$ & $10^8D(u,\rho)$ \\
+\midrule
+$38\,038$ & $133/317$ & $2\,500\,335\,121$ & $10\,000\,000\,000$ & $(16\,756,16\,757)$ \\
+$38\,039$ & $38\,039/90\,662$ & $2\,499\,999\,608$ & $9\,999\,999\,993$ & $(-20,-19)$ \\
+$38\,040$ & $60/143$ & $2\,499\,664\,093$ & $9\,997\,586\,872$ & $(1\,305,1\,306)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column follows because $D$ increases with $u$ and decreases
+with $\rho$, so
+\[
+  D\left(\frac A T,\min\left\{1,\frac{B+1}T\right\}\right)
+  \le D(u,\rho)\le D\left(\frac{A+1}T,\frac B T\right).
+\]
+For example, substitution in the middle row gives
+$-19.56<10^8D(u,\rho)<-19.49$.
+
+To check $A$ and $B$ using rational arithmetic, take
+\[
+  \pi_-=3.14159265358979 < \pi < 3.14159265358980=\pi_+.
+\]
+These bounds follow from Machin's identity
+$\pi=16\arctan(1/5)-4\arctan(1/239)$.
+In the alternating series $\arctan t=\sum_{j\ge0}(-1)^jt^{2j+1}/(2j+1)$,
+the first $12$ and $13$ terms give lower and upper bounds, respectively.
+Use the opposite bounds for the subtracted term.
+
+For $y=p/b$ or $1/b$, monotonicity of cosine and the alternating
+series remainder give
+\[
+  C_9(\pi_+y)\le\cos(\pi y)\le C_{10}(\pi_-y),
+  \qquad C_n(t)=\sum_{j=0}^n\frac{(-1)^jt^{2j}}{(2j)!}.
+\]
+For each required cosine, multiplying both bounds by $T$ gives the
+same integer part on each side. This gives $A$ and $B$, with $B=T$
+exactly in the first row.
+
+The two outer rows therefore give feasible swaps. In the middle row
+the minimum is negative and is attained at $j=26\,311$, since
+\[
+  (2\cdot26\,311+1)\cdot38\,039\equiv90\,661\pmod{181\,324}.
+\]
+Thus $38\,039\notin S_3(k)$ even though
+$\lceil k/4\rceil=22\,666<38\,039<38\,040\le M_3(k)$, contradicting
+the conjecture.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{MS}
+I.~Morrison and D.~Swinarski,
+\emph{Can you play a fair game of craps with a loaded pair of dice?},
+\href{https://arxiv.org/abs/1308.6816}{arXiv:1308.6816} (2013).
+\end{thebibliography}
+
+\end{document}
